@@ -9,8 +9,8 @@ services:
         reservations:
           devices:
             - driver: nvidia
-              device_ids: ["0"]
-              capabilities: [gpu]
+              device_ids: [ "0" ]
+              capabilities: [ gpu ]
     environment:
       - CPM_SOURCE_CACHE=/workspace/.cache/CPM
       - NVIDIA_VISIBLE_DEVICES=0
@@ -21,11 +21,11 @@ services:
       - ${CPM_SOURCE_CACHE:?set CPM_SOURCE_CACHE on host}:/workspace/.cache/CPM
       - ../../../../data:/workspace/data
       - ../results:/workspace/results
-      - ../../../../../../../:/workspace/openvdb
+      - ../../../../../:/workspace/openvdb
       - ..:/workspace/benchmark
     ports:
-      - "8080:8080"  # FVDB viewer
-      - "8081:8081"  # GSplat viewer
+      - "8080:8080" # FVDB viewer
+      - "8081:8081" # GSplat viewer
     working_dir: /workspace/benchmark
     stdin_open: true
     tty: true
@@ -35,7 +35,7 @@ services:
         set -e
         git config --global --add safe.directory /workspace/openvdb &&
         echo 'Building FVDB...' &&
-        cd /workspace/openvdb/fvdb &&
+        cd /workspace/openvdb/fvdb-core &&
         source /opt/conda/etc/profile.d/conda.sh &&
         conda activate benchmark &&
         echo 'Conda environment activated, starting build...' &&
